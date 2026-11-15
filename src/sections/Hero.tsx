@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { useLang } from '../i18n'
 import { cvUrl } from '../data/profile'
 import { SECTION } from '../lib/sections'
@@ -46,13 +45,13 @@ export function Hero() {
           </p>
 
           <div className="mt-10 flex flex-col items-stretch gap-3 opacity-0 [animation:fade-up_0.9s_cubic-bezier(0.22,1,0.36,1)_0.55s_forwards] sm:flex-row sm:items-center">
-            <Link
-              to="/analisi"
+            <a
+              href={`#${SECTION.services}`}
               className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-accent px-8 font-body text-[15px] font-semibold text-white transition-all duration-300 hover:bg-accent-hover hover:shadow-[0_16px_34px_-14px_var(--color-accent)]"
             >
-              {t.hero.ctaWorks}
+              {t.hero.ctaServices}
               <IconArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            </a>
 
             {/* ⚠️ PERSONALIZZARE: link CV in src/data/profile.ts */}
             <a

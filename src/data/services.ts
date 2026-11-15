@@ -73,3 +73,130 @@ export const services: Service[] = [
     cta: null,
   },
 ]
+
+/**
+ * I MIEI PROGETTI — gli strumenti software costruiti per il lavoro quotidiano di analyst e staff.
+ * Per aggiungerne uno: copia un oggetto. `link` è opzionale: se valorizzato compare «Scopri di più».
+ */
+export type Product = {
+  id: string
+  name: string
+  /** Etichetta sopra il nome (es. «Web app») */
+  kind: L10n
+  tagline: L10n
+  description: L10n
+  features: L10n[]
+  audience: L10n
+  link: string | null
+}
+
+export const products: Product[] = [
+  {
+    id: 'ag-workspace',
+    name: 'AG Workspace',
+    kind: { it: 'Web app · Hub personale', en: 'Web app · Personal hub' },
+    tagline: {
+      it: "L'archivio di lavoro dell'analyst, in un unico posto.",
+      en: "The analyst's working archive, all in one place.",
+    },
+    description: {
+      it: 'Tutto il materiale che si accumula in una stagione — giocatori osservati, calci piazzati, esercitazioni, partite e clip — raccolto in un hub collegato e sempre consultabile, dal computer come dal telefono.',
+      en: 'Everything that builds up over a season — players scouted, set pieces, drills, matches and clips — gathered into one connected hub you can search anytime, from desktop or phone.',
+    },
+    features: [
+      {
+        it: 'Scouting con storico: ogni osservazione è datata, così si legge l’evoluzione di un profilo e non solo una fotografia.',
+        en: 'Scouting with history: every observation is dated, so you see how a profile evolves, not just a snapshot.',
+      },
+      {
+        it: 'Database dei calci piazzati e catalogo delle esercitazioni, collegati ai giocatori e alle partite.',
+        en: 'Set-piece database and drill catalogue, linked to players and matches.',
+      },
+      {
+        it: 'Cloud che cataloga partite, clip e documenti tramite link: i video pesanti restano dove sono.',
+        en: 'A cloud that catalogues matches, clips and documents through links: heavy videos stay where they are.',
+      },
+      {
+        it: 'Ricerca globale (⌘K) e installazione sul telefono come una vera app.',
+        en: 'Global search (⌘K) and installable on your phone like a real app.',
+      },
+    ],
+    audience: {
+      it: 'Match analyst e scout che vogliono smettere di cercare materiali sparsi tra cartelle, fogli e chat.',
+      en: 'Match analysts and scouts who are tired of hunting for material scattered across folders, spreadsheets and chats.',
+    },
+    link: null,
+  },
+  {
+    id: 'ag-studio',
+    name: 'AG Studio',
+    kind: { it: 'App per Mac · Codifica video', en: 'Mac app · Video coding' },
+    tagline: {
+      it: 'Codificare, rivedere e analizzare le partite, su Mac.',
+      en: 'Code, review and analyse matches, on Mac.',
+    },
+    description: {
+      it: 'Il programma con cui codifico le partite, pensato come alternativa a LiveTag Pro, VideoMatch e Hudl Sportscode e costruito attorno al modo in cui lavora davvero un match analyst.',
+      en: 'The program I use to code matches, designed as an alternative to LiveTag Pro, VideoMatch and Hudl Sportscode and built around how a match analyst really works.',
+    },
+    features: [
+      {
+        it: 'Codifica manuale: decide l’analyst, nessun tracciamento automatico. Gli eventi chiave si mettono in rilievo con le stelle.',
+        en: 'Manual coding: the analyst decides, no automatic tracking. Key events are highlighted with stars.',
+      },
+      {
+        it: 'Archivio, partita, codifica, ricerca ed export, analisi, video e disegno, pannello personalizzabile.',
+        en: 'Archive, match, coding, search and export, analysis, video and drawing, customisable panel.',
+      },
+      {
+        it: 'Importa il lavoro già fatto con altri software di tagging.',
+        en: 'Imports work already done in other tagging software.',
+      },
+      {
+        it: 'Dati sì, video no: i video restano sul tuo Mac, nell’archivio solo i dati della partita. Stesso account di AG Workspace.',
+        en: 'Data yes, video no: videos stay on your Mac, the archive keeps only match data. Same account as AG Workspace.',
+      },
+    ],
+    audience: {
+      it: 'Analyst che oggi codificano con altri software e vogliono uno strumento unico, collegato al proprio archivio.',
+      en: 'Analysts who code with other software today and want a single tool connected to their own archive.',
+    },
+    link: null,
+  },
+  {
+    id: 'club-hub',
+    name: 'Club Hub',
+    kind: { it: 'Web app · Per i club', en: 'Web app · For clubs' },
+    tagline: {
+      it: 'Il lavoro della settimana, consegnato allo staff.',
+      en: "The week's work, delivered to the staff.",
+    },
+    description: {
+      it: 'La web app con cui l’analyst del club organizza la settimana e la consegna a staff tecnico e giocatori, seguendo il calendario di gara: dalla preparazione all’analisi post partita.',
+      en: "The web app a club's analyst uses to organise the week and deliver it to coaching staff and players, following the match calendar: from preparation to post-match analysis.",
+    },
+    features: [
+      {
+        it: 'Preparazione della gara, analisi post gara, clip, piazzati e materiali per i giocatori in un unico ambiente.',
+        en: 'Match preparation, post-match analysis, clips, set pieces and player materials in a single place.',
+      },
+      {
+        it: 'Consegne scandite sui giorni di gara (da MD-4 a MD+1), con scadenze visibili.',
+        en: 'Deliveries paced on matchdays (MD-4 to MD+1), with visible deadlines.',
+      },
+      {
+        it: 'Link personali per i giocatori e link di condivisione per lo staff.',
+        en: 'Personal links for players and sharing links for the staff.',
+      },
+      {
+        it: 'Accessi con ruoli distinti e dati separati per ogni club.',
+        en: 'Role-based access and data kept separate for each club.',
+      },
+    ],
+    audience: {
+      it: 'Club che vogliono un canale ordinato e riservato tra analyst e staff, per tutta la stagione.',
+      en: 'Clubs that want an organised, private channel between analyst and staff, all season long.',
+    },
+    link: null,
+  },
+]

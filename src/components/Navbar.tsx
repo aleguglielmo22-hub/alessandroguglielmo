@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLang } from '../i18n'
 import { SECTION } from '../lib/sections'
-import { categories } from '../data/works'
 import { cvUrl } from '../data/profile'
 import { asset } from '../lib/assets'
-import { IconChevronDown, IconClose, IconDownload, IconMenu } from './Icons'
+import { IconClose, IconDownload, IconMenu } from './Icons'
 
 /* Tema scuro: simbolo con lettere bianche e barra arancione (AG-logo-scia-lunga/simbolo-colori-su-scuro). Tema chiaro: simbolo scuro con barra arancione. */
 const LOGO = (
@@ -22,12 +21,10 @@ const LOGO = (
 )
 
 export function Navbar() {
-  const { t, lang, setLang, tr } = useLang()
+  const { t, lang, setLang } = useLang()
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [dropdownOpen, setDropdownOpen] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -39,7 +36,6 @@ export function Navbar() {
   // Chiude i menu al cambio pagina
   useEffect(() => {
     setMobileOpen(false)
-    setDropdownOpen(false)
   }, [location.pathname, location.hash])
 
   // Blocca lo scroll del body quando il menu mobile è aperto
@@ -50,21 +46,6 @@ export function Navbar() {
     }
   }, [mobileOpen])
 
-  // Chiude il dropdown su click fuori / Esc
-  useEffect(() => {
-    if (!dropdownOpen) return
-    const onClick = (e: MouseEvent) => {
-      if (!dropdownRef.current?.contains(e.target as Node)) setDropdownOpen(false)
-    }
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setDropdownOpen(false)
-    document.addEventListener('mousedown', onClick)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onClick)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [dropdownOpen])
-
   const anchor = (id: string) => `/#${id}`
   const linkClass =
     'relative font-body text-[15px] text-ink/75 transition-colors hover:text-ink after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-[width] after:duration-300 hover:after:w-full'
@@ -73,8 +54,6 @@ export function Navbar() {
     { to: anchor(SECTION.about), label: t.nav.about },
     { to: anchor(SECTION.education), label: t.nav.education },
     { to: anchor(SECTION.experience), label: t.nav.experience },
-  ]
-  const navLinksAfter = [
     { to: anchor(SECTION.services), label: t.nav.services },
     { to: anchor(SECTION.contact), label: t.nav.contact },
   ]
@@ -100,52 +79,6 @@ export function Navbar() {
         {/* ── Desktop nav (≥900px) ─────────────────────────────── */}
         <nav className="hidden items-center gap-7 md:flex">
           {navLinks.map((l) => (
-            <Link key={l.to} to={l.to} className={linkClass}>
-              {l.label}
-            </Link>
-          ))}
-
-          <div
-            ref={dropdownRef}
-            className="relative"
-            onMouseEnter={() => setDropdownOpen(true)}
-            onMouseLeave={() => setDropdownOpen(false)}
-          >
-            <button
-              type="button"
-              aria-expanded={dropdownOpen}
-              aria-haspopup="true"
-              onClick={() => setDropdownOpen((v) => !v)}
-              className={`${linkClass} flex items-center gap-1.5`}
-            >
-              {t.nav.analysis}
-              <IconChevronDown
-                className={`size-3.5 transition-transform duration-300 ${dropdownOpen ? 'rotate-180' : ''}`}
-              />
-            </button>
-
-            <div
-              className={`absolute top-full left-1/2 w-60 -translate-x-1/2 pt-4 transition-all duration-200 ${
-                dropdownOpen
-                  ? 'pointer-events-auto translate-y-0 opacity-100'
-                  : 'pointer-events-none -translate-y-1 opacity-0'
-              }`}
-            >
-              <div className="overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-[0_18px_50px_-20px_rgba(20,20,20,0.35)]">
-                {categories.map((c) => (
-                  <Link
-                    key={c.id}
-                    to={`/analisi?cat=${c.id}`}
-                    className="block rounded-xl px-3.5 py-2.5 text-[15px] text-ink/80 transition-colors hover:bg-accent/8 hover:text-accent"
-                  >
-                    {tr(c.label)}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {navLinksAfter.map((l) => (
             <Link key={l.to} to={l.to} className={linkClass}>
               {l.label}
             </Link>
@@ -185,32 +118,7 @@ export function Navbar() {
         }`}
       >
         <nav className="shell flex flex-col gap-1 py-5">
-          {[...navLinks].map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="flex min-h-[48px] items-center border-b border-line/70 font-display text-[1.4rem] font-medium text-ink"
-            >
-              {l.label}
-            </Link>
-          ))}
-
-          <div className="border-b border-line/70 py-3">
-            <p className="font-display text-[1.4rem] font-medium text-ink">{t.nav.analysis}</p>
-            <div className="mt-2 flex flex-col">
-              {categories.map((c) => (
-                <Link
-                  key={c.id}
-                  to={`/analisi?cat=${c.id}`}
-                  className="flex min-h-[44px] items-center pl-4 text-[15px] text-muted transition-colors hover:text-accent"
-                >
-                  {tr(c.label)}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {navLinksAfter.map((l) => (
+          {navLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}

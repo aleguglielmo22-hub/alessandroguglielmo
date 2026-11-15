@@ -3,7 +3,6 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import Home from './pages/Home'
-import Analisi from './pages/Analisi'
 
 /** Porta alla sezione corretta quando si atterra su /#chi-sono da un'altra pagina. */
 function ScrollToHash() {
@@ -30,8 +29,10 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/analisi" element={<Analisi />} />
-          {/* Qualsiasi altro percorso torna alla homepage */}
+          {/* Lavori/Analisi sospesi finché non ci sono lavori reali: per riattivarli
+              ripristina qui <Route path="/analisi" element={<Analisi />} />, la sezione
+              <WorksPreview /> in pages/Home.tsx e il menu «Analisi» in components/Navbar.tsx. */}
+          {/* Qualsiasi altro percorso (anche /analisi) torna alla homepage */}
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

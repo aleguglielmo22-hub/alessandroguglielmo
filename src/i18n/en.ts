@@ -15,7 +15,6 @@ export const en: Dictionary = {
     about: 'About',
     education: 'Education',
     experience: 'Experience',
-    analysis: 'Analysis',
     services: 'Services',
     contact: 'Contact',
     cv: 'Download CV',
@@ -29,7 +28,7 @@ export const en: Dictionary = {
     firstName: 'Alessandro',
     lastName: 'Guglielmo',
     role: 'Football Analyst',
-    ctaWorks: 'See my work',
+    ctaServices: 'Explore services',
     ctaCv: 'Download CV',
     photoAlt: 'Alessandro Guglielmo',
   },
@@ -54,8 +53,6 @@ export const en: Dictionary = {
     label: 'Education',
     title: 'Training & Qualifications',
     ongoing: 'Ongoing',
-    toolsTitle: 'Software & Tools',
-    toolsSubtitle: 'The tools I use daily to tag, analyse, edit and visualise.',
   },
 
   experience: {
@@ -83,6 +80,12 @@ export const en: Dictionary = {
     subtitle:
       'Professional services for clubs, coaching staff, sporting directors and sports media.',
     cta: 'Contact me for info',
+    productsLabel: 'My projects',
+    productsTitle: 'The tools I build.',
+    productsSubtitle:
+      'Beyond analysis services, I design software for the daily work of analysts and coaching staff: three tools built to work together.',
+    productsCta: 'Ask for a demo',
+    forWho: 'Who it’s for',
   },
 
   contact: {

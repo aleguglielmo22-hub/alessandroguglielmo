@@ -1,5 +1,5 @@
 import { useLang } from '../i18n'
-import { education, tools } from '../data/education'
+import { education } from '../data/education'
 import { SECTION } from '../lib/sections'
 import { Reveal } from '../components/Reveal'
 import { SectionLabel } from '../components/SectionLabel'
@@ -64,27 +64,6 @@ export function Education() {
             </Reveal>
           ))}
         </ol>
-
-        {/* ── Software & Strumenti ──────────────────────────────── */}
-        <div className="mt-6 border-t border-line pt-14">
-          <Reveal>
-            <h3 className="font-display text-[1.62rem] font-semibold">{t.education.toolsTitle}</h3>
-            <p className="mt-2 max-w-[52ch] text-[15px] text-muted">{t.education.toolsSubtitle}</p>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <ul className="mt-7 flex flex-wrap gap-2.5">
-              {tools.map((tool) => (
-                <li
-                  key={tool}
-                  className="rounded-full border border-line bg-surface/60 px-4 py-2 font-body text-[14px] font-medium text-ink/75 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
-                >
-                  {tool}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
       </div>
     </section>
   )

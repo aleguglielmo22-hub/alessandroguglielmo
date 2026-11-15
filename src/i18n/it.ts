@@ -13,7 +13,6 @@ export const it = {
     about: 'Chi Sono',
     education: 'Formazione',
     experience: 'Esperienze',
-    analysis: 'Analisi',
     services: 'Servizi',
     contact: 'Contatti',
     cv: 'Scarica CV',
@@ -27,7 +26,7 @@ export const it = {
     firstName: 'Alessandro',
     lastName: 'Guglielmo',
     role: 'Football Analyst',
-    ctaWorks: 'Scopri i miei lavori',
+    ctaServices: 'Scopri i servizi',
     ctaCv: 'Scarica CV',
     photoAlt: 'Alessandro Guglielmo',
   },
@@ -53,9 +52,6 @@ export const it = {
     label: 'Formazione',
     title: 'Percorso Formativo',
     ongoing: 'In corso',
-    toolsTitle: 'Software & Strumenti',
-    toolsSubtitle:
-      'Gli strumenti che uso quotidianamente per taggare, analizzare, montare e visualizzare.',
   },
 
   experience: {
@@ -83,6 +79,12 @@ export const it = {
     subtitle:
       'Servizi professionali per club, staff tecnici, direttori sportivi e testate giornalistiche.',
     cta: 'Contattami per info',
+    productsLabel: 'I miei progetti',
+    productsTitle: 'Gli strumenti che costruisco.',
+    productsSubtitle:
+      'Oltre ai servizi di analisi, progetto software per il lavoro quotidiano di analyst e staff tecnici: tre strumenti pensati per funzionare insieme.',
+    productsCta: 'Chiedimi una demo',
+    forWho: 'Per chi è',
   },
 
   contact: {

@@ -1,5 +1,5 @@
 import { useLang } from '../i18n'
-import { services } from '../data/services'
+import { products, services } from '../data/services'
 import { SECTION } from '../lib/sections'
 import { Reveal } from '../components/Reveal'
 import { SectionLabel } from '../components/SectionLabel'
@@ -88,6 +88,90 @@ export function Services() {
             </a>
           </div>
         </Reveal>
+
+        {/* ── I miei progetti: AG Workspace · AG Studio · Club Hub ───── */}
+        <div className="mt-24 border-t border-line pt-20 md:mt-32 md:pt-24">
+          <div className="max-w-2xl">
+            <Reveal>
+              <SectionLabel>{t.services.productsLabel}</SectionLabel>
+            </Reveal>
+            <Reveal delay={80}>
+              <h3 className="mt-6 font-display text-[clamp(2.1rem,5vw,3.2rem)] leading-[0.98] font-medium">
+                {t.services.productsTitle}
+              </h3>
+            </Reveal>
+            <Reveal delay={140}>
+              <p className="mt-5 text-[1.0625rem] leading-relaxed text-muted">
+                {t.services.productsSubtitle}
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            {products.map((product, i) => (
+              <Reveal key={product.id} delay={i * 90} className="h-full">
+                <article
+                  id={product.id}
+                  className="group relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-all duration-400 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_50px_-30px_rgba(20,20,20,0.4)] md:p-8"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                  />
+
+                  <p className="font-body text-[11px] font-semibold tracking-[0.18em] text-accent uppercase">
+                    {tr(product.kind)}
+                  </p>
+                  <h4 className="mt-3 font-display text-[2rem] leading-none font-semibold text-ink">
+                    {product.name}
+                  </h4>
+                  <p className="mt-3 font-display text-[1.15rem] leading-snug font-medium text-ink/70">
+                    {tr(product.tagline)}
+                  </p>
+
+                  <p className="mt-5 text-[15px] leading-relaxed text-muted">
+                    {tr(product.description)}
+                  </p>
+
+                  <ul className="mt-6 space-y-3.5">
+                    {product.features.map((feature) => (
+                      <li
+                        key={feature.it}
+                        className="relative pl-5 text-[14.5px] leading-relaxed text-ink/80"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-[0.62em] left-0 size-1.5 rounded-full bg-accent"
+                        />
+                        {tr(feature)}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto pt-7">
+                    <div className="rounded-xl border border-line bg-canvas/60 p-4">
+                      <p className="font-body text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">
+                        {t.services.forWho}
+                      </p>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-ink/80">
+                        {tr(product.audience)}
+                      </p>
+                    </div>
+
+                    <a
+                      href={product.link ?? `#${SECTION.contact}`}
+                      {...(product.link ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-body text-[14px] font-semibold text-accent transition-colors hover:text-accent-hover"
+                    >
+                      {t.services.productsCta}
+                      <IconArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

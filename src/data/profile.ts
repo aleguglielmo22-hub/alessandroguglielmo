@@ -36,8 +36,8 @@ export const contactLinks: ContactLink[] = [
   {
     id: 'instagram',
     label: 'Instagram',
-    value: { it: '@thethirdman_fc', en: '@thethirdman_fc' },
-    href: 'https://www.instagram.com/thethirdman_fc/',
+    value: { it: '@aleguglielmo__', en: '@aleguglielmo__' },
+    href: 'https://www.instagram.com/aleguglielmo__/',
     external: true,
   },
   {
@@ -50,8 +50,8 @@ export const contactLinks: ContactLink[] = [
   {
     id: 'tiktok',
     label: 'TikTok',
-    value: { it: '@thethirdman_fc', en: '@thethirdman_fc' },
-    href: 'https://www.tiktok.com/@thethirdman_fc',
+    value: { it: '@aleguglielmo_', en: '@aleguglielmo_' },
+    href: 'https://www.tiktok.com/@aleguglielmo_',
     external: true,
   },
 ]

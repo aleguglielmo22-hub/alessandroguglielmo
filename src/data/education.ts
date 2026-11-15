@@ -108,24 +108,3 @@ export const education: EducationItem[] = [
     logo: 'emiscouting.png',
   },
 ]
-
-/**
- * Software & Strumenti — solo nomi, nessun livello o percentuale.
- * Per aggiungerne uno basta aggiungere una stringa a questo array.
- */
-export const tools: string[] = [
-  'Premiere Pro',
-  'After Effects',
-  'DaVinci Resolve',
-  'LiveTagPro',
-  'Metrica Sports',
-  'NacSport',
-  'Klipdraw',
-  'Once Sport',
-  'FotMob',
-  'SofaScore',
-  'Wyscout',
-  'Tableau',
-  'Excel',
-  'Google Sheets',
-]
