@@ -1,12 +1,13 @@
 import { useLang } from '../i18n'
-import { cvUrl } from '../data/profile'
+import { cvUrl as cvUrls } from '../data/profile'
 import { SECTION } from '../lib/sections'
 import { IconArrowRight, IconDownload } from '../components/Icons'
 import { AGLogo } from '../components/AGLogo'
 import { Backdrop } from '../components/Backdrop'
 
 export function Hero() {
-  const { t } = useLang()
+  const { t, tr } = useLang()
+  const cvUrl = cvUrls ? tr(cvUrls) : null
 
   return (
     <section id={SECTION.hero} className="relative overflow-hidden">

@@ -2,11 +2,14 @@ import type { L10n } from '../i18n'
 
 /**
  * Dati anagrafici, contatti e link.
- * ⚠️ PERSONALIZZARE: per aggiornare il CV sostituisci il PDF in `public/`
- * mantenendo lo stesso nome file, oppure cambia il nome qui sotto.
+ * ⚠️ PERSONALIZZARE: per aggiornare il CV sostituisci i PDF in `public/`
+ * mantenendo gli stessi nomi file (uno per lingua), oppure cambia i nomi qui sotto.
  * Metti `null` per nascondere tutti i pulsanti "Scarica CV".
  */
-export const cvUrl: string | null = `${import.meta.env.BASE_URL}Alessandro_Guglielmo_CV.pdf`
+export const cvUrl: L10n | null = {
+  it: `${import.meta.env.BASE_URL}Alessandro_Guglielmo_CV.pdf`,
+  en: `${import.meta.env.BASE_URL}Alessandro_Guglielmo_CV_EN.pdf`,
+}
 
 export const email = 'aleguglielmo22@gmail.com'
 

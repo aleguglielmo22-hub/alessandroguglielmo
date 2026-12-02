@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLang } from '../i18n'
 import { SECTION } from '../lib/sections'
-import { cvUrl } from '../data/profile'
+import { cvUrl as cvUrls } from '../data/profile'
 import { asset } from '../lib/assets'
 import { IconClose, IconDownload, IconMenu } from './Icons'
 
@@ -21,7 +21,8 @@ const LOGO = (
 )
 
 export function Navbar() {
-  const { t, lang, setLang } = useLang()
+  const { t, tr, lang, setLang } = useLang()
+  const cvUrl = cvUrls ? tr(cvUrls) : null
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
