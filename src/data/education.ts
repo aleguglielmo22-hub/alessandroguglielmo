@@ -22,7 +22,7 @@ export const education: EducationItem[] = [
       it: 'Corso per match analyst della Federazione Italiana Giuoco Calcio, presso il Centro Tecnico Federale di Coverciano.',
       en: 'The Italian Football Federation (FIGC) course for match analysts, held at the Coverciano Federal Technical Centre.',
     },
-    logo: 'figc.webp',
+    logo: 'figc.png',
   },
   {
     id: 'pfsa-level-2',
