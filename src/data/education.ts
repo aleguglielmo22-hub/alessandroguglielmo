@@ -14,6 +14,17 @@ export type EducationItem = {
 /** Ordine cronologico inverso: la prima voce è la più recente. */
 export const education: EducationItem[] = [
   {
+    id: 'figc-coverciano',
+    year: 'ongoing',
+    title: { it: 'Corso per Match Analyst', en: 'Match Analyst Course' },
+    institution: 'FIGC — Coverciano',
+    description: {
+      it: 'Corso per match analyst della Federazione Italiana Giuoco Calcio, presso il Centro Tecnico Federale di Coverciano.',
+      en: 'The Italian Football Federation (FIGC) course for match analysts, held at the Coverciano Federal Technical Centre.',
+    },
+    logo: 'figc.webp',
+  },
+  {
     id: 'pfsa-level-2',
     year: '2026',
     title: {
